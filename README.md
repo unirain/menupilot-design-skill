@@ -1,19 +1,24 @@
 # menupilot-design
 
 MenuPilot 产品 UI/交互设计系统 —— 构建 SaaS 向导型产品界面的完整设计语言。
-冻自 MenuPilot Hackathon 项目前端生产代码与 huashu-design 幻灯片管线。
+
 
 **一句话**:日光精密仪器美学（亮底、克制品牌紫、确定性动效语法）——做产品 UI 和幻灯片共用一套视觉 token。
 
 ## 安装
 
-复制整个目录到目标项目的 `.claude/skills/` 下：
-
 ```bash
-cp -r menupilot-design /path/to/your-project/.claude/skills/
+# 克隆到 Claude Code 的 skills 目录
+git clone https://github.com/chancetop/menupilot-design.git \
+  /path/to/your-project/.claude/skills/menupilot-design
+
+# 或者克隆到用户全局目录（所有项目可用）
+git clone https://github.com/chancetop/menupilot-design.git \
+  ~/.claude/skills/menupilot-design
 ```
 
-Claude Code 自动发现 `SKILL.md` 并注册。无需额外配置。
+Claude Code 启动时自动发现 `SKILL.md` 并注册。无需额外配置。
+更新：`cd ~/.claude/skills/menupilot-design && git pull`。
 
 ## 触发条件
 

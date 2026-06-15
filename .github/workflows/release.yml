@@ -1,0 +1,54 @@
+name: release
+# tag push v* → 构建 .skill 文件 → 附到 GitHub Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SKILL.md
+        run: |
+          if ! grep -q "^---" SKILL.md; then
+            echo "ERROR: SKILL.md 缺少 YAML frontmatter" && exit 1
+          fi
+          if ! grep -q "^name:" SKILL.md; then
+            echo "ERROR: SKILL.md 缺少 name 字段" && exit 1
+          fi
+          echo "SKILL.md 验证通过"
+
+      - name: Build .skill package
+        run: |
+          python3 -c "
+          import zipfile, os, re
+          pkg = 'menupilot-design'
+          # 从 SKILL.md frontmatter 读版本号（若无则用 tag）
+          ver = '${{ github.ref_name }}'.lstrip('v')
+          out = f'{pkg}-{ver}.skill'
+          exclude = {'.git', '.github', 'node_modules', '__pycache__', '.DS_Store', 'README.md'}
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:
+              for root, dirs, files in os.walk('.'):
+                  dirs[:] = [d for d in dirs if d not in exclude and not d.startswith('.')]
+                  for f in files:
+                      if f.startswith('.') or f in exclude:
+                          continue
+                      fp = os.path.join(root, f)
+                      zf.write(fp, fp.lstrip('./'))
+          size_kb = os.path.getsize(out) // 1024
+          print(f'{out} ({size_kb} KB)')
+          "
+          echo "ARTIFACT=$(ls *.skill)" >> $GITHUB_ENV
+
+      - name: Create GitHub Release + attach .skill
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "menupilot-design ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: "*.skill"
