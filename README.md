@@ -7,18 +7,42 @@ MenuPilot 产品 UI/交互设计系统 —— 构建 SaaS 向导型产品界面�
 
 ## 安装
 
-```bash
-# 克隆到 Claude Code 的 skills 目录
-git clone https://github.com/chancetop/menupilot-design.git \
-  /path/to/your-project/.claude/skills/menupilot-design
+### Claude Code
 
-# 或者克隆到用户全局目录（所有项目可用）
+```bash
+# 项目级（仅当前项目可用）
+git clone https://github.com/chancetop/menupilot-design.git \
+  .claude/skills/menupilot-design
+
+# 全局（所有项目可用）
 git clone https://github.com/chancetop/menupilot-design.git \
   ~/.claude/skills/menupilot-design
 ```
 
 Claude Code 启动时自动发现 `SKILL.md` 并注册。无需额外配置。
-更新：`cd ~/.claude/skills/menupilot-design && git pull`。
+
+更新：`cd .claude/skills/menupilot-design && git pull`
+
+### Codex (OpenAI)
+
+```bash
+# 克隆到 Codex 的 skills 目录
+git clone https://github.com/chancetop/menupilot-design.git \
+  .codex/skills/menupilot-design
+
+# 或全局安装
+git clone https://github.com/chancetop/menupilot-design.git \
+  ~/.codex/skills/menupilot-design
+```
+
+如果 Codex 版本不支持 `skills/` 目录，将 SKILL.md 作为项目指令引入：
+
+```bash
+# 方式 B：直接拷贝为主指令文件
+cp .codex/skills/menupilot-design/SKILL.md .codex/instructions/menupilot-design.md
+```
+
+更新：`cd .codex/skills/menupilot-design && git pull`
 
 ## 触发条件
 
