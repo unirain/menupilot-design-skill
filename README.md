@@ -1,0 +1,68 @@
+# menupilot-design
+
+MenuPilot 产品 UI/交互设计系统 —— 构建 SaaS 向导型产品界面的完整设计语言。
+冻自 MenuPilot Hackathon 项目前端生产代码与 huashu-design 幻灯片管线。
+
+**一句话**:日光精密仪器美学（亮底、克制品牌紫、确定性动效语法）——做产品 UI 和幻灯片共用一套视觉 token。
+
+## 安装
+
+复制整个目录到目标项目的 `.claude/skills/` 下：
+
+```bash
+cp -r menupilot-design /path/to/your-project/.claude/skills/
+```
+
+Claude Code 自动发现 `SKILL.md` 并注册。无需额外配置。
+
+## 触发条件
+
+构建以下类型界面时自动触发：
+
+- 多步向导（wizard）、渐进披露流程
+- AI 工具产品界面、数据分析仪表板
+- master-detail 工作台
+- 带"校准/验证闭环"的 B2B 工具
+- 需要"亮底 + 单品牌紫 + 克制动效"美学的产品原型
+- **用这套视觉 token 做幻灯片**（自带 deck 外壳 + PDF/PPTX 导出脚本）
+
+## 内容
+
+```
+menupilot-design/
+├── SKILL.md                      # 设计DNA主文件（549行）
+│   ├── 核心哲学                    # 日光精密仪器 · 渐进披露 · 双视觉域 · AI评内容+代码管物理
+│   ├── 视觉token                  # 完整色板/字体栈/间距/圆角/阴影/动效语法
+│   ├── 组件体系                    # 分层架构 + 原子API + 单一下一步不变式
+│   ├── 交互法则                    # 门禁式解锁 · Ghost空白态 · 两段式揭幕 · 可解释性标签
+│   ├── 布局模式                    # Master-detail · EntryHero · 3×3网格画布
+│   ├── 文案规则                    # 语言域分离 · 反AI slop · 状态徽标
+│   └── 明确不做                    # 10条硬约束（暗色/响应式/花式动画/emoji/工程术语...）
+├── assets/
+│   ├── deck_index.html             # 多文件deck拼接器（3D概览墙 + 全屏演示）
+│   └── deck_stage.js               # 单文件deck外壳Web Component（auto-scale + 打印PDF）
+├── references/
+│   ├── color-tokens.md             # 完整CSS变量 + Persona三色 + 菜单纸面色 + 品牌渐变
+│   ├── motion-system.md            # 缓动曲线 + @keyframes + 按钮darken ladder + reduced-motion
+│   ├── component-patterns.md       # 关键组件实现模式（ContinueCue/Stepper/Ghost/轮换词...）
+│   ├── layout-patterns.md          # Master-detail代码 + MenuCanvas 3×3 + 双视觉域
+│   └── deck-building.md            # 用MenuPilot token做幻灯片 · 全流程（排版/字体/PDF/PPTX导出）
+└── scripts/
+    ├── export_deck_pdf.mjs          # HTML → PDF 一键导出
+    ├── export_deck_pptx.mjs         # HTML → 可编辑PPTX（需4条硬约束）
+    └── html2pptx.js                 # DOM → PowerPoint 翻译引擎
+```
+
+## 设计原则速览
+
+- **亮底是硬约束** —— 不做暗色主题，页面底色 `#f9fafb`（neutral-50）
+- **单品牌紫贯穿** —— 唯一强调色 `#592bce`，按钮 hover **暗化**（不增亮、不渐变）
+- **Persona 三色与品牌紫解耦** —— 靛青 `#0E7490` / 琥珀 `#B45309` / 绿 `#15803D`
+- **双视觉域** —— 产品 UI（sans-serif） ≠ 被分析对象（serif + 暖纸底色）
+- **动效 ≤600ms** —— 服务叙事，不炫技。全部 CSS `@keyframes`，零 JS 动画库
+- **prefers-reduced-motion 全部停掉** —— 不是"缩短"，是 `animation: none`
+- **零 CDN 依赖** —— 字体 woff2 本地打包，断网可放
+
+## 许可证
+
+MIT
