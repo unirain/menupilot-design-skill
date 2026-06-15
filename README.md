@@ -11,6 +11,10 @@ MenuPilot 产品 UI/交互设计系统 —— 构建 SaaS 向导型产品界面�
 
 > 帮我安装 menupilot-design-skill。请把 https://github.com/unirain/menupilot-design-skill.git 克隆到 ~/.claude/skills/menupilot-design，安装完成后检查 SKILL.md、assets/、references/ 是否存在。
 
+**直接对 Codex (OpenAI) 说：**
+
+> 帮我安装 menupilot-design-skill。请把 https://github.com/unirain/menupilot-design-skill.git 克隆到 ~/.codex/skills/menupilot-design，安装完成后检查 SKILL.md、assets/、references/ 是否存在。
+
 ### 手动安装
 
 #### Claude Code
