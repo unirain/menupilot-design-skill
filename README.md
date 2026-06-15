@@ -7,15 +7,21 @@ MenuPilot 产品 UI/交互设计系统 —— 构建 SaaS 向导型产品界面�
 
 ## 安装
 
-### Claude Code
+**直接对 Claude Code 说：**
+
+> 帮我安装 menupilot-design-skill。请把 https://github.com/unirain/menupilot-design-skill.git 克隆到 ~/.claude/skills/menupilot-design，安装完成后检查 SKILL.md、assets/、references/ 是否存在。
+
+### 手动安装
+
+#### Claude Code
 
 ```bash
 # 项目级（仅当前项目可用）
-git clone https://github.com/chancetop/menupilot-design.git \
+git clone https://github.com/unirain/menupilot-design-skill.git \
   .claude/skills/menupilot-design
 
 # 全局（所有项目可用）
-git clone https://github.com/chancetop/menupilot-design.git \
+git clone https://github.com/unirain/menupilot-design-skill.git \
   ~/.claude/skills/menupilot-design
 ```
 
@@ -23,15 +29,15 @@ Claude Code 启动时自动发现 `SKILL.md` 并注册。无需额外配置。
 
 更新：`cd .claude/skills/menupilot-design && git pull`
 
-### Codex (OpenAI)
+#### Codex (OpenAI)
 
 ```bash
 # 克隆到 Codex 的 skills 目录
-git clone https://github.com/chancetop/menupilot-design.git \
+git clone https://github.com/unirain/menupilot-design-skill.git \
   .codex/skills/menupilot-design
 
 # 或全局安装
-git clone https://github.com/chancetop/menupilot-design.git \
+git clone https://github.com/unirain/menupilot-design-skill.git \
   ~/.codex/skills/menupilot-design
 ```
 
